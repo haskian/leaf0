@@ -2,6 +2,12 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## v0.1.1 - 2026-12-17
+#### Documentation
+- pitch leaf0 in the README, with install and skill setup (#1) - (8a77487) - Črtomir Majer
+
+- - -
+
 ## v0.1.0 - 2026-12-17
 #### Features
 - build portable, interactive HTML reports from Markdown and data - (a348b14) - crtomir.majer
