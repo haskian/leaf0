@@ -1,22 +1,32 @@
 # leaf0
 
-**Data reports as one HTML file. Write Markdown, ship a dashboard.**
+**Write Markdown. Ship an interactive dashboard. All in one HTML file.**
 
-Sharing a data report usually means a BI server, a notebook nobody can open, or
-screenshots that go stale. leaf0 builds one `.html` file instead. Your CSV,  
-Parquet or JSONL data sits inside it, along with a SQL engine. Publish it as a Claude artifact, email it, attach it to a ticket or drop it on any static host.  
-It opens in a browser, offline, years from now.
+Your CFO doesn't have access to Grafana. Your client can't query your database.
+Screenshots only get you so far.
 
-- **Declarative.** A report is Markdown with Evidence.dev-style SQL cells,
-  JavaScript cells and components. You describe what to show; leaf0 builds it.
-- **Self-contained.** Data, SQL engine and charts live in the file. No server,
+leaf0 brings the dashboard to them.
+
+Turn your CSV, Parquet or JSONL data into a fully interactive dashboard with an
+amazing look and feel. Perfect for ad hoc analyses, executive briefings and
+recurring reports.
+
+Publish as a Claude artifact. Email it, attach it to a ticket or drop it on any
+static host. Open it anywhere, offline, even years from now.
+
+- **Declarative.** Write Markdown with Evidence.dev-style SQL cells, JavaScript
+  and ready-to-use components.
+- **Self-contained.** Data, SQL engine and charts live in one file. No server,
   no backend, no CDN.
-- **Interactive.** Dropdowns and date ranges with presets re-run the SQL live,
-  and every chart, tile and JavaScript cell that reads them redraws. Tables
-  search, sort and page. Charts show tooltips. Tabs and accordions fold big
-  reports. The page menu downloads every data table as CSV.
-- **Cross-filtered.** Brush a range on one chart and every query that reads it
-  redraws.
+- **Interactive.** Dropdowns and date ranges rerun SQL live, instantly updating
+  charts, metrics and tables.
+- **Cross-filtered.** Brush a range on one chart and watch every connected
+  visualization respond.
+- **Feature-rich.** Searchable tables, tooltips, tabs, accordions and one-click
+  CSV exports.
+
+*The simplicity of Markdown. The power of a BI platform. The portability of a
+single file.*
 
 <p align="center">
 <img src=".github/readme/hero.png" alt="A leaf0 report: Markdown with SQL cells and components on the left, the interactive HTML page that leaf0 builds from it on the right">
