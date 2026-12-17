@@ -1,0 +1,20 @@
+# uv writes the new version into buildtime/pyproject.toml; cog writes CHANGELOG.md and cuts the
+# tag, so the tag, the changelog and the declared version can never disagree.
+tag_prefix = "v"
+# Merge commits keep their default subject; only the commits they bring in are checked.
+ignore_merge_commits = true
+pre_bump_hooks = ["uv version --package leaf0 --no-sync {{version}}"]
+
+# The one type this project adds: `majorfeat!` is the only subject that takes the major digit up
+# (see the `bump` task in mise.toml, which decides the increment). cog needs the type declared to
+# accept it and to give it a heading of its own in CHANGELOG.md.
+[commit_types]
+majorfeat = { changelog_title = "Major features" }
+
+# `mise run install` installs this hook, so a commit whose message is not a Conventional Commit
+# fails before it exists.
+[git_hooks.commit-msg]
+script = """#!/bin/sh
+set -e
+cog verify --file "$1"
+"""

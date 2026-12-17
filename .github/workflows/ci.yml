@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  # release.yml calls this before it builds, so nothing is published that fails its own suite.
+  workflow_call:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch makes the older run pointless. `github.workflow` is the caller's
+# name when this is a called workflow, so a release run never cancels the push run on the same ref.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The wheel is pure Python (`py3-none-any`), but duckdb ships a native wheel per OS, so the
+  # suite runs on both.
+  check:
+    name: check + test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # `cog check` in lint reads every commit subject
+      # Installs python, uv, bun and biome from mise.toml, with caching.
+      - uses: jdx/mise-action@v2
+      - run: mise run install
+      # Lint, type checks and tests, then a fresh build-js that must match the committed assets.
+      - run: mise run check

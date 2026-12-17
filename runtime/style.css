@@ -1,0 +1,980 @@
+/* Tailwind input for the report style. `mise run build-js` compiles it into
+   buildtime/src/leaf0/assets/style.css, so readers never need Node.
+   source(none) keeps the scan to the runtime sources: no dev pages, no node_modules. */
+@import "tailwindcss" source(none);
+/* Newsreader and Inter, inlined as data URLs by fonts.ts, so the page stays one
+   offline file. Both under the SIL Open Font License 1.1. */
+@import "./fonts.generated.css";
+@source "./src";
+@source "./template.html";
+@plugin "@tailwindcss/typography";
+
+/* Every daisyUI theme, so a report can pick one with `theme:` in its front matter.
+   Excluding the theme controller keeps each theme selector a plain [data-theme=name]. */
+@plugin "daisyui" {
+  themes: all;
+  exclude: themecontroller;
+  logs: false;
+}
+
+/* The five leaf0 themes, each named after a land or water plant. Lotus is the
+   default, when the front matter names no theme; kelp follows the reader's dark
+   preference. Moss, nori and crocus are glass themes: --leaf0-glass-opacity
+   and --leaf0-glass-blur make surfaces see-through, --leaf0-glow-1..3 tint the
+   page behind them, and --leaf0-sheen lights their top edge. Lotus and kelp set
+   none of these, so their surfaces stay solid. --leaf0-chart-1..8 is the chart
+   palette, checked for colour-blind separation between neighbours in this order;
+   other themes draw charts from their own colours (chart-theme.ts). */
+/* Lotus, the default: warm ivory paper, white cards and a clay accent. */
+@plugin "daisyui/theme" {
+  name: "leaf0-lotus";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  themecontroller: false;
+
+  --color-base-100: #fffefb;
+  --color-base-200: #faf9f5;
+  --color-base-300: #ebe8df;
+  --color-base-content: #141413;
+  --color-primary: #c6613f;
+  --color-primary-content: #fffaf5;
+  --color-secondary: #3f6fb0;
+  --color-secondary-content: #f7f9fd;
+  --color-accent: #2a9d8f;
+  --color-accent-content: #f4fbfa;
+  --color-neutral: #2b2a27;
+  --color-neutral-content: #faf9f5;
+  --color-info: #3f6fb0;
+  --color-info-content: #f7f9fd;
+  --color-success: #3f7d4e;
+  --color-success-content: #f4faf5;
+  --color-warning: #a8701a;
+  --color-warning-content: #fffaf0;
+  --color-error: #b5483a;
+  --color-error-content: #fff6f4;
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.625rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+
+  --leaf0-chart-1: #d97757;
+  --leaf0-chart-2: #3f6fb0;
+  --leaf0-chart-3: #2a9d8f;
+  --leaf0-chart-4: #9b4f96;
+  --leaf0-chart-5: #c08a1e;
+  --leaf0-chart-6: #5d63c4;
+  --leaf0-chart-7: #6f9a3a;
+  --leaf0-chart-8: #d46a8c;
+}
+
+/* Kelp, dark: warm charcoal and a clay accent. */
+@plugin "daisyui/theme" {
+  name: "leaf0-kelp";
+  default: false;
+  prefersdark: true;
+  color-scheme: dark;
+  themecontroller: false;
+
+  --color-base-100: #30302e;
+  --color-base-200: #262624;
+  --color-base-300: #3d3d3a;
+  --color-base-content: #f3f1ea;
+  --color-primary: #d97757;
+  --color-primary-content: #1f1e1d;
+  --color-secondary: #6684d4;
+  --color-secondary-content: #141413;
+  --color-accent: #2fa585;
+  --color-accent-content: #141413;
+  --color-neutral: #1f1e1d;
+  --color-neutral-content: #f3f1ea;
+  --color-info: #7d9fd8;
+  --color-info-content: #141413;
+  --color-success: #8cc28e;
+  --color-success-content: #141413;
+  --color-warning: #e0b15a;
+  --color-warning-content: #141413;
+  --color-error: #ee8a7a;
+  --color-error-content: #141413;
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.625rem;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+
+  --leaf0-chart-1: #d0704f;
+  --leaf0-chart-2: #6684d4;
+  --leaf0-chart-3: #2fa585;
+  --leaf0-chart-4: #b06aab;
+  --leaf0-chart-5: #b8882c;
+  --leaf0-chart-6: #7378d6;
+  --leaf0-chart-7: #72993f;
+  --leaf0-chart-8: #c9668a;
+}
+
+/* Moss, light: lichen-green mist and forest ink, an ochre accent. */
+@plugin "daisyui/theme" {
+  name: "leaf0-moss";
+  default: false;
+  prefersdark: false;
+  color-scheme: light;
+  themecontroller: false;
+
+  --color-base-100: #fcfdf9;
+  --color-base-200: #eff3ea;
+  --color-base-300: #dfe6d6;
+  --color-base-content: #1a2219;
+  --color-primary: #2f7a2a;
+  --color-primary-content: #f3faf0;
+  --color-secondary: #5b47d4;
+  --color-secondary-content: #f6f4ff;
+  --color-accent: #b07c00;
+  --color-accent-content: #fffaf0;
+  --color-neutral: #1f2a1e;
+  --color-neutral-content: #eff3ea;
+  --color-info: #2a7ccc;
+  --color-info-content: #f5f9ff;
+  --color-success: #2f7a2a;
+  --color-success-content: #f3faf0;
+  --color-warning: #a86f00;
+  --color-warning-content: #fffaf0;
+  --color-error: #c8443c;
+  --color-error-content: #fff5f4;
+
+  --radius-selector: 0.625rem;
+  --radius-field: 0.875rem;
+  --radius-box: 1.375rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+
+  --leaf0-glass-opacity: 52%;
+  --leaf0-glass-blur: blur(22px) saturate(1.7);
+  --leaf0-glow-1: #bde6a0;
+  --leaf0-glow-2: #e6ec98;
+  --leaf0-glow-3: #acd8e8;
+  --leaf0-sheen: rgb(255 255 255 / 0.75);
+
+  --leaf0-chart-1: #3a8a24;
+  --leaf0-chart-2: #6a4ce2;
+  --leaf0-chart-3: #e04b44;
+  --leaf0-chart-4: #2a7ccc;
+  --leaf0-chart-5: #d9621f;
+  --leaf0-chart-6: #0a9180;
+  --leaf0-chart-7: #b07c00;
+  --leaf0-chart-8: #cc5a8e;
+}
+
+/* Nori, dark: seaweed black with a green and violet sheen, a coral accent. */
+@plugin "daisyui/theme" {
+  name: "leaf0-nori";
+  default: false;
+  prefersdark: false;
+  color-scheme: dark;
+  themecontroller: false;
+
+  --color-base-100: #151c19;
+  --color-base-200: #0b100e;
+  --color-base-300: #222b27;
+  --color-base-content: #e8f0eb;
+  --color-primary: #4fd27a;
+  --color-primary-content: #04120a;
+  --color-secondary: #a796f5;
+  --color-secondary-content: #0e0a1c;
+  --color-accent: #ff8a6a;
+  --color-accent-content: #1c0904;
+  --color-neutral: #070a09;
+  --color-neutral-content: #e8f0eb;
+  --color-info: #5ea4f2;
+  --color-info-content: #050e1a;
+  --color-success: #4fd27a;
+  --color-success-content: #04120a;
+  --color-warning: #e6aa3a;
+  --color-warning-content: #1a1205;
+  --color-error: #f2716f;
+  --color-error-content: #1c0606;
+
+  --radius-selector: 0.625rem;
+  --radius-field: 0.875rem;
+  --radius-box: 1.375rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+
+  --leaf0-glass-opacity: 52%;
+  --leaf0-glass-blur: blur(22px) saturate(1.7);
+  --leaf0-glow-1: #14503a;
+  --leaf0-glow-2: #3a2766;
+  --leaf0-glow-3: #5a2a1a;
+  --leaf0-sheen: rgb(255 255 255 / 0.09);
+
+  --leaf0-chart-1: #22b04a;
+  --leaf0-chart-2: #9887ef;
+  --leaf0-chart-3: #eb6263;
+  --leaf0-chart-4: #3a90ee;
+  --leaf0-chart-5: #e8702a;
+  --leaf0-chart-6: #12ab90;
+  --leaf0-chart-7: #d28e05;
+  --leaf0-chart-8: #e2558f;
+}
+
+/* Crocus, light: lavender petals and a saffron accent. */
+@plugin "daisyui/theme" {
+  name: "leaf0-crocus";
+  default: false;
+  prefersdark: false;
+  color-scheme: light;
+  themecontroller: false;
+
+  --color-base-100: #ffffff;
+  --color-base-200: #f4f2fb;
+  --color-base-300: #e4e0f2;
+  --color-base-content: #1b1730;
+  --color-primary: #5b36c9;
+  --color-primary-content: #f7f4ff;
+  --color-secondary: #c96a0a;
+  --color-secondary-content: #fff8f0;
+  --color-accent: #0a8a9a;
+  --color-accent-content: #f0fbfc;
+  --color-neutral: #241f3a;
+  --color-neutral-content: #f4f2fb;
+  --color-info: #2a6fd6;
+  --color-info-content: #f5f8ff;
+  --color-success: #2b7f2f;
+  --color-success-content: #f3faf3;
+  --color-warning: #a86f00;
+  --color-warning-content: #fffaf0;
+  --color-error: #cc3a4a;
+  --color-error-content: #fff5f6;
+
+  --radius-selector: 0.625rem;
+  --radius-field: 0.875rem;
+  --radius-box: 1.375rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+
+  --leaf0-glass-opacity: 52%;
+  --leaf0-glass-blur: blur(22px) saturate(1.7);
+  --leaf0-glow-1: #c8b5ff;
+  --leaf0-glow-2: #ffc795;
+  --leaf0-glow-3: #b0e3ee;
+  --leaf0-sheen: rgb(255 255 255 / 0.75);
+
+  --leaf0-chart-1: #6a44dc;
+  --leaf0-chart-2: #e04548;
+  --leaf0-chart-3: #2a7de0;
+  --leaf0-chart-4: #d9621f;
+  --leaf0-chart-5: #0a9180;
+  --leaf0-chart-6: #b07c00;
+  --leaf0-chart-7: #cc5a8e;
+  --leaf0-chart-8: #18882a;
+}
+
+/* Any other theme on the page charts in its own colours, on a plain page. */
+[data-theme]:not(
+  [data-theme="leaf0-lotus"],
+  [data-theme="leaf0-kelp"],
+  [data-theme="leaf0-moss"],
+  [data-theme="leaf0-nori"],
+  [data-theme="leaf0-crocus"]
+) {
+  --leaf0-chart-1: initial;
+  --leaf0-chart-2: initial;
+  --leaf0-chart-3: initial;
+  --leaf0-chart-4: initial;
+  --leaf0-chart-5: initial;
+  --leaf0-chart-6: initial;
+  --leaf0-chart-7: initial;
+  --leaf0-chart-8: initial;
+  --leaf0-glow-1: initial;
+  --leaf0-glow-2: initial;
+  --leaf0-glow-3: initial;
+  --leaf0-sheen: initial;
+  --leaf0-glass-opacity: initial;
+  --leaf0-glass-blur: initial;
+}
+
+/* System faces stand in while the inlined fonts decode, and for glyphs outside
+   their Latin subset. */
+@theme {
+  --font-sans:
+    "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-serif:
+    "Newsreader Variable", "Iowan Old Style", Charter, "Palatino Linotype", Georgia,
+    ui-serif, serif;
+}
+
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  /* The hairline that frames cards and fields, a tint of the text so it suits
+     every theme. */
+  :root {
+    --leaf0-hairline: color-mix(in oklab, var(--color-base-content) 9%, transparent);
+    /* The surfaces: solid unless the theme sets a glass opacity. The strong
+       glass, for bars and menus, is half way from the glass to solid. */
+    --leaf0-glass: color-mix(
+      in oklab,
+      var(--color-base-100) var(--leaf0-glass-opacity, 100%),
+      transparent
+    );
+    --leaf0-glass-strong: color-mix(
+      in oklab,
+      var(--color-base-100) calc((100% + var(--leaf0-glass-opacity, 100%)) / 2),
+      transparent
+    );
+    /* The sticky FilterBar's band: the page colour, see-through like the glass. */
+    --leaf0-bar: color-mix(
+      in oklab,
+      var(--color-base-200) calc((100% + var(--leaf0-glass-opacity, 100%)) / 2),
+      transparent
+    );
+    --leaf0-glass-edge: inset 0 1px 0 var(--leaf0-sheen, transparent);
+  }
+
+  /* Its own stacking context, so the light pools paint over its background.
+     The x clip keeps the FilterBar's full-width band from widening the page;
+     unlike hidden, clip keeps the bar sticky. */
+  body {
+    isolation: isolate;
+    overflow-x: clip;
+  }
+
+  /* Soft light pools that stay in place while the page scrolls; the glass
+     surfaces blur them. A theme without glows keeps a plain page. */
+
+  body::before {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    content: "";
+    background-image:
+      radial-gradient(
+        48rem 36rem at 8% -8%,
+        var(--leaf0-glow-1, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        44rem 34rem at 96% 18%,
+        var(--leaf0-glow-2, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        56rem 40rem at 40% 112%,
+        var(--leaf0-glow-3, transparent),
+        transparent 70%
+      );
+  }
+}
+
+/* Report text: a serif display scale over a sans body. The typography plugin's
+   .prose is a utility, so these overrides live in the utilities layer too.
+   Prose keeps a readable measure; components use the full width. */
+@layer utilities {
+  #leaf0.prose {
+    @apply text-[0.9375rem] leading-7 sm:text-base;
+  }
+
+  #leaf0.prose :where(h1, h2, h3, h4):not(:where(.not-prose, .not-prose *)) {
+    @apply font-serif font-medium text-base-content;
+    letter-spacing: -0.012em;
+    @apply text-balance;
+  }
+
+  #leaf0.prose :where(h1):not(:where(.not-prose, .not-prose *)) {
+    @apply mt-0 mb-5 text-[2.5rem] leading-[1.08] sm:text-[3.25rem];
+    letter-spacing: -0.022em;
+  }
+
+  #leaf0.prose :where(h2):not(:where(.not-prose, .not-prose *)) {
+    @apply mt-16 mb-5 text-[1.75rem] leading-tight;
+  }
+
+  #leaf0.prose :where(h3):not(:where(.not-prose, .not-prose *)) {
+    @apply mt-10 mb-3 text-[1.3125rem] leading-snug;
+  }
+
+  #leaf0.prose :where(p, ul, ol, blockquote):not(:where(.not-prose, .not-prose *)) {
+    max-width: 68ch;
+    @apply text-pretty;
+  }
+
+  /* The paragraph right under the title reads as its standfirst. */
+  #leaf0.prose > h1 + p {
+    @apply mt-0 mb-10 text-lg leading-8 text-base-content/70;
+  }
+
+  /* The first and last block inside a layout's body, such as a tab panel or an
+     alert, lose their outer margin; here, after the typography plugin's. */
+  .leaf0-blocks > :first-child {
+    @apply mt-0;
+  }
+
+  .leaf0-blocks > :last-child {
+    @apply mb-0;
+  }
+
+  /* An alert without a status sits on the card surface; here, after daisyUI's
+     own alert colours. */
+  .leaf0-alert-plain {
+    background: var(--leaf0-glass);
+    border-color: var(--leaf0-hairline);
+  }
+
+  #leaf0.prose :where(a):not(:where(.not-prose, .not-prose *)) {
+    @apply text-primary decoration-primary/40 underline-offset-2;
+  }
+
+  #leaf0.prose :where(code):not(:where(pre *, .not-prose, .not-prose *)) {
+    @apply rounded-md bg-base-content/6 px-1.5 py-0.5 font-normal;
+  }
+
+  #leaf0.prose :where(code):not(:where(pre *, .not-prose, .not-prose *))::before,
+  #leaf0.prose :where(code):not(:where(pre *, .not-prose, .not-prose *))::after {
+    content: none;
+  }
+}
+
+@layer components {
+  /* Table of contents: a rail of short bars at the right edge, one per heading;
+     it opens into a card with the titles on hover or keyboard focus. */
+  .leaf0-toc {
+    @apply fixed top-1/2 right-3 z-30 hidden -translate-y-1/2 md:block print:hidden;
+  }
+
+  .leaf0-toc ol {
+    @apply m-0 flex max-h-[70vh] list-none flex-col gap-1 overflow-y-auto rounded-box border border-transparent p-2;
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease,
+      box-shadow 160ms ease;
+  }
+
+  .leaf0-toc a {
+    @apply flex items-center justify-end gap-3 rounded-field py-1 pr-1 pl-2 no-underline outline-none;
+  }
+
+  .leaf0-toc-bar {
+    @apply order-2 block h-0.5 w-4 shrink-0 rounded-full bg-base-content/25;
+    transition:
+      width 160ms ease,
+      background-color 160ms ease;
+  }
+
+  .leaf0-toc li[data-level="3"] .leaf0-toc-bar {
+    @apply w-2.5;
+  }
+
+  .leaf0-toc-text {
+    @apply hidden max-w-56 truncate text-[0.8125rem] leading-5 text-base-content/60;
+  }
+
+  .leaf0-toc li[data-level="3"] .leaf0-toc-text {
+    @apply text-xs;
+  }
+
+  .leaf0-toc a[aria-current] .leaf0-toc-bar {
+    @apply w-6 bg-primary;
+  }
+
+  .leaf0-toc a[aria-current] .leaf0-toc-text {
+    @apply font-medium text-base-content;
+  }
+
+  .leaf0-toc:is(:hover, :focus-within) ol {
+    background: var(--leaf0-glass-strong);
+    border-color: var(--leaf0-hairline);
+    box-shadow:
+      var(--leaf0-glass-edge),
+      0 12px 32px -16px color-mix(in oklab, var(--color-base-content) 30%, transparent);
+  }
+
+  .leaf0-toc:is(:hover, :focus-within) .leaf0-toc-text {
+    @apply block;
+  }
+
+  .leaf0-toc a:is(:hover, :focus-visible) .leaf0-toc-text {
+    @apply text-base-content;
+  }
+
+  .leaf0-toc a:focus-visible {
+    @apply outline-2 outline-offset-1 outline-primary;
+  }
+
+  /* The page width toggle at the top right. It shows only where the widths
+     differ. CSS alone applies the choice, so it works before the runtime
+     starts; the page forgets it on reload. */
+  /* The page menu: a button at the top right that opens a popover with the
+     page width and the data downloads. CSS alone applies the width, so it
+     works before the runtime starts; the page forgets it on reload. */
+  .leaf0-menu-button {
+    @apply fixed top-3 right-3 z-30 text-base-content/70 print:hidden;
+  }
+
+  .leaf0-menu-button > svg {
+    @apply size-5;
+  }
+
+  .leaf0-menu {
+    @apply fixed m-0 w-64 max-w-[calc(100vw-1.5rem)] p-3 text-sm text-base-content;
+    inset: 3.25rem 0.75rem auto auto;
+  }
+
+  .leaf0-menu-heading {
+    @apply m-0 mb-2 text-xs font-medium text-base-content/55;
+  }
+
+  .leaf0-menu section {
+    @apply mt-4 border-t pt-3;
+    border-color: var(--leaf0-hairline);
+  }
+
+  .leaf0-menu-list {
+    @apply m-0 flex max-h-64 list-none flex-col overflow-y-auto p-0;
+  }
+
+  .leaf0-menu-item {
+    @apply flex w-full cursor-pointer items-center gap-2 rounded-field px-2.5 py-1.5 text-left outline-none;
+  }
+
+  .leaf0-menu-item:is(:hover, :focus-visible) {
+    @apply bg-base-content/6;
+  }
+
+  .leaf0-menu-item:focus-visible {
+    @apply outline-2 -outline-offset-2 outline-primary;
+  }
+
+  .leaf0-menu-item > svg {
+    @apply size-4 shrink-0 text-base-content/55;
+  }
+
+  .leaf0-page {
+    max-width: 72rem;
+  }
+
+  body:has(.leaf0-width [value="narrow"]:checked) .leaf0-page {
+    max-width: 48rem;
+  }
+
+  body:has(.leaf0-width [value="wide"]:checked) .leaf0-page {
+    max-width: none;
+  }
+
+  #leaf0 :is(h2, h3) {
+    scroll-margin-top: 2rem;
+  }
+
+  /* FilterBar: the filters stay at the top of the page while it scrolls. Once
+     stuck, a band in the page colour runs edge to edge behind it, with a
+     hairline and a soft fade in the page colour under it. */
+  .leaf0-filter-bar {
+    @apply sticky -top-px z-20 my-6 flex flex-wrap items-end gap-x-4 gap-y-3 py-3 print:static;
+  }
+
+  .leaf0-filter-bar::before {
+    position: absolute;
+    inset-block: 0;
+    left: 50%;
+    z-index: -1;
+    width: 100vw;
+    translate: -50% 0;
+    content: "";
+    background: var(--leaf0-bar);
+    box-shadow:
+      0 1px 0 var(--leaf0-hairline),
+      0 1px 18px color-mix(in oklab, var(--color-base-200) 80%, transparent);
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+
+  .leaf0-filter-bar[data-stuck]::before {
+    opacity: 1;
+  }
+
+  .leaf0-filter-bar > .leaf0-component {
+    @apply my-0 min-w-44 flex-1 basis-52 md:flex-none;
+  }
+
+  /* The caption above a Dropdown or DateRange (field.ts); smaller in the bar. */
+  .leaf0-caption {
+    @apply text-[0.8125rem] font-medium text-base-content/65;
+  }
+
+  .leaf0-filter-bar .leaf0-caption {
+    @apply text-xs tracking-wide text-base-content/55;
+  }
+
+  /* Inside a layout the gap spaces the items; at the top level they need margins. */
+  #leaf0 > :is(.leaf0-component, .leaf0-layout, .leaf0-error),
+  #leaf0 > .leaf0-cell > .leaf0-error {
+    @apply my-6;
+  }
+
+  /* Tab panels, accordion items, details and alerts hold blocks as the page
+     does: components get the page's spacing, and the edges lose their margin. */
+  .leaf0-blocks > :is(.leaf0-component, .leaf0-layout, .leaf0-error) {
+    @apply my-6;
+  }
+
+  /* Tabs: a row of tabs over one panel; the row scrolls sideways when the labels
+     do not fit, so the page never does. */
+  .leaf0-tab-list {
+    @apply mb-5 flex-nowrap overflow-x-auto;
+    border-color: var(--leaf0-hairline);
+  }
+
+  .leaf0-tab-list > .tab {
+    @apply whitespace-nowrap;
+  }
+
+  .leaf0-tab-list-full > .tab {
+    @apply flex-1;
+  }
+
+  /* Accordion: items on the card surface; Details: a quiet disclosure line. */
+  .leaf0-accordion {
+    @apply flex flex-col gap-2;
+  }
+
+  .leaf0-accordion-item {
+    @apply rounded-box border;
+    background: var(--leaf0-glass);
+    border-color: var(--leaf0-hairline);
+    box-shadow: var(--leaf0-glass-edge);
+  }
+
+  .leaf0-disclosure-title {
+    @apply text-[0.9375rem] font-semibold;
+  }
+
+  .leaf0-details-title {
+    @apply w-fit cursor-pointer font-medium text-base-content/80 marker:text-base-content/45 hover:text-base-content;
+  }
+
+  .leaf0-details-body {
+    @apply mt-3 border-l-2 pl-4;
+    border-color: var(--leaf0-hairline);
+  }
+
+  .leaf0-alert {
+    @apply items-start text-[0.9375rem];
+  }
+
+  /* LinkButton and BigLink: their Markdown text is one paragraph. */
+  :is(.leaf0-link-button, .leaf0-big-link-text) > p {
+    @apply m-0;
+  }
+
+  .leaf0-big-link {
+    @apply flex items-center justify-between gap-4 px-5 py-4 font-medium text-base-content no-underline;
+    transition: border-color 140ms ease;
+  }
+
+  .leaf0-big-link:is(:hover, :focus-visible) {
+    @apply border-primary outline-none;
+  }
+
+  .leaf0-big-link-arrow {
+    @apply text-lg text-primary;
+  }
+
+  /* The surface of charts, tables and figures: a hairline and a soft shadow;
+     frosted glass with a lit top edge in a glass theme. */
+  .leaf0-card {
+    @apply rounded-box border;
+    background: var(--leaf0-glass);
+    border-color: var(--leaf0-hairline);
+    box-shadow:
+      var(--leaf0-glass-edge),
+      0 1px 2px color-mix(in oklab, var(--color-base-content) 4%, transparent),
+      0 8px 24px -12px color-mix(in oklab, var(--color-base-content) 10%, transparent);
+  }
+
+  .leaf0-card-title {
+    @apply text-[0.9375rem] leading-snug font-semibold text-base-content;
+    letter-spacing: -0.006em;
+  }
+
+  .leaf0-subtitle {
+    @apply text-[0.8125rem] leading-snug text-base-content/60;
+  }
+
+  /* Charts draw on canvas and need a fixed height to lay out. */
+  .leaf0-chart {
+    @apply h-72 w-full md:h-80;
+  }
+
+  /* A brushed chart: a crosshair over the plot. */
+  .leaf0-brush :is(div, canvas, svg) {
+    /* biome-ignore lint/complexity/noImportantStyles: ECharts sets an inline cursor. */
+    cursor: crosshair !important;
+  }
+
+  /* "Clear selection" in the header of a brushed chart: a quiet ghost button.
+     The negative margin keeps the header as tall as the title, so nothing moves. */
+  .leaf0-chip {
+    @apply -my-1 rounded-full px-2.5 font-medium;
+    --btn-color: color-mix(in oklab, var(--color-base-content) 65%, transparent);
+  }
+
+  .leaf0-chip::after {
+    @apply ml-0.5 text-base-content/50;
+    content: "×";
+  }
+
+  /* DateRange: a trigger that looks like the Dropdown's select, wide enough for
+     a custom range such as "Wed 9 Dec 07:45 – Fri 11 Dec 05:35". */
+  .leaf0-filter-bar > .leaf0-component[data-component="DateRange"] {
+    @apply basis-80;
+  }
+
+  .leaf0-date-trigger {
+    @apply w-full justify-start gap-2 text-left;
+  }
+
+  .leaf0-date-trigger > span {
+    @apply min-w-0 flex-1 truncate;
+  }
+
+  .leaf0-date-trigger > svg {
+    @apply size-4 shrink-0 text-base-content/55;
+  }
+
+  .leaf0-date-trigger > svg:last-child {
+    @apply size-3.5 text-base-content/45;
+  }
+
+  /* The popover sits in the top layer, so the FilterBar's clip-path never cuts
+     it; date-range.ts places it under the trigger. Fixed, so it never widens
+     the page. */
+  .leaf0-date-panel {
+    @apply fixed m-0 w-72 max-w-[calc(100vw-1rem)] overflow-y-auto p-1.5 text-sm text-base-content;
+    inset: auto;
+  }
+
+  .leaf0-date-presets {
+    @apply m-0 flex list-none flex-col p-0;
+  }
+
+  .leaf0-date-preset {
+    @apply flex w-full cursor-pointer items-center justify-between gap-2 rounded-field px-2.5 py-1.5 text-left outline-none;
+  }
+
+  .leaf0-date-preset:is(:hover, :focus-visible) {
+    @apply bg-base-content/6;
+  }
+
+  .leaf0-date-preset:focus-visible {
+    @apply outline-2 -outline-offset-2 outline-primary;
+  }
+
+  .leaf0-date-preset[aria-current="true"] {
+    @apply font-medium text-primary;
+  }
+
+  .leaf0-date-preset > svg {
+    @apply size-4 shrink-0;
+  }
+
+  .leaf0-date-custom {
+    @apply mt-1.5 flex flex-col gap-2 border-t px-2.5 pt-2.5 pb-1.5;
+    border-color: var(--leaf0-hairline);
+  }
+
+  .leaf0-date-heading {
+    @apply m-0 text-xs font-medium tracking-wide text-base-content/55;
+  }
+
+  .leaf0-date-field {
+    @apply flex flex-col gap-1;
+  }
+
+  .leaf0-date-field > span {
+    @apply text-xs text-base-content/55;
+  }
+
+  /* BigValue: a label, a large serif figure and a delta pill. */
+  .leaf0-figure {
+    @apply font-serif text-[2.5rem] leading-none font-medium text-base-content;
+    letter-spacing: -0.02em;
+    font-variant-numeric: lining-nums;
+  }
+
+  /* Value, Delta and Sparkline sit in a line of text. */
+  .leaf0-inline {
+    @apply inline;
+  }
+
+  .leaf0-value {
+    @apply font-medium whitespace-nowrap tabular-nums;
+  }
+
+  .leaf0-sparkline {
+    @apply inline-block align-middle;
+  }
+
+  .leaf0-delta {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs leading-5 font-medium whitespace-nowrap tabular-nums;
+  }
+
+  /* DataTable: airy rows, a hairline under the header, a quiet hover. */
+  .leaf0-table table {
+    @apply text-sm tabular-nums;
+  }
+
+  .leaf0-table :where(thead th) {
+    @apply border-b bg-transparent py-2.5 text-xs font-medium text-base-content/60;
+    border-color: var(--leaf0-hairline);
+  }
+
+  .leaf0-table :where(tbody td) {
+    @apply py-2.5;
+  }
+
+  .leaf0-table :where(tbody tr:not(:last-child)) {
+    border-bottom: 1px solid
+      color-mix(in oklab, var(--color-base-content) 5%, transparent);
+  }
+
+  .leaf0-table :where(tbody tr):hover {
+    @apply bg-base-content/3;
+  }
+
+  .leaf0-table th button {
+    @apply inline-flex cursor-pointer items-center gap-0.5 whitespace-nowrap rounded-sm outline-offset-2 hover:text-base-content focus-visible:outline-2 focus-visible:outline-primary;
+  }
+
+  /* Table sort arrows: aria-sort is the single source of the sort state. */
+  .leaf0-table th button::after {
+    @apply inline-block w-3 text-primary content-[''];
+  }
+
+  .leaf0-table th[aria-sort="ascending"] button::after {
+    content: "↑";
+  }
+
+  .leaf0-table th[aria-sort="descending"] button::after {
+    content: "↓";
+  }
+
+  .leaf0-table th[aria-sort="ascending"],
+  .leaf0-table th[aria-sort="descending"] {
+    @apply text-base-content;
+  }
+
+  /* Fields: a soft fill, a hairline and an accent ring on focus. */
+  .leaf0-field {
+    @apply border font-sans text-sm shadow-none;
+    background: var(--leaf0-glass-strong);
+    border-color: color-mix(in oklab, var(--color-base-content) 14%, transparent);
+    transition:
+      border-color 120ms ease,
+      box-shadow 120ms ease;
+  }
+
+  .leaf0-field:hover {
+    border-color: color-mix(in oklab, var(--color-base-content) 24%, transparent);
+  }
+
+  .leaf0-field:focus,
+  .leaf0-field:focus-within {
+    @apply border-primary outline-none;
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-primary) 22%, transparent);
+  }
+
+  .leaf0-error {
+    @apply rounded-box border text-sm;
+    border-color: color-mix(in oklab, var(--color-error) 28%, transparent);
+    background: color-mix(in oklab, var(--color-error) 7%, var(--color-base-100));
+    color: var(--color-base-content);
+  }
+}
+
+/* The blur behind every glass surface, in a glass theme. A browser without backdrop-filter shows
+   the see-through surface unblurred, which still reads well. */
+.leaf0-card,
+.leaf0-accordion-item,
+.leaf0-alert-plain,
+.leaf0-toc:is(:hover, :focus-within) ol,
+.leaf0-filter-bar::before {
+  /* biome-ignore lint/suspicious/useBaseline: progressive enhancement, see above. */
+  backdrop-filter: var(--leaf0-glass-blur, none);
+}
+
+@media print {
+  .leaf0-component {
+    break-inside: avoid;
+  }
+
+  .leaf0-card {
+    box-shadow: none;
+  }
+
+  body::before {
+    display: none;
+  }
+}
+
+/* Readers who ask for less transparency get solid surfaces. */
+/* biome-ignore lint/suspicious/useBaseline: browsers without it keep the glass. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --leaf0-glass: var(--color-base-100);
+    --leaf0-glass-strong: var(--color-base-100);
+    --leaf0-bar: var(--color-base-200);
+    --leaf0-glass-blur: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf0-field {
+    transition: none;
+  }
+}
+
+/* A 36 px field in the FilterBar. Outside any layer on purpose: daisyUI's own
+   layer comes after `components`, so inside a layer its .select and .input
+   heights would win over this. Direct controls only: the DateRange popover sits
+   in the bar's DOM and keeps its small inputs and button. */
+.leaf0-filter-bar > .leaf0-component > label > :is(.select, .input) {
+  @apply h-9 min-h-9 text-sm;
+}
+
+/* Wide: room at the sides for the table of contents. Outside any layer on
+   purpose: the page's own padding is a utility, and utilities come after
+   `components`. */
+@media (width >= 48rem) {
+  body:has(.leaf0-width [value="wide"]:checked) .leaf0-page {
+    padding-inline: 4rem;
+  }
+}
+
+/* The DateRange trigger is a button that looks like a field: the arrow cursor,
+   as on the Dropdown's select. Outside any layer on purpose: daisyUI's .input
+   sets a text cursor in a layer after `components`. */
+.input.leaf0-date-trigger {
+  cursor: default;
+}

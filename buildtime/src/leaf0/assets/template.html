@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title></title>
+</head>
+<body class="min-h-screen bg-base-200 font-sans text-base-content antialiased">
+<button type="button" class="leaf0-menu-button btn btn-ghost btn-sm btn-square" popovertarget="leaf0-menu" aria-label="Page menu">
+<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 6h12M4 10h12M4 14h12"/></svg>
+</button>
+<div id="leaf0-menu" class="leaf0-menu leaf0-card" popover>
+<p class="leaf0-menu-heading" id="leaf0-width-heading">Page width</p>
+<div class="leaf0-width join w-full" role="radiogroup" aria-labelledby="leaf0-width-heading">
+<input type="radio" name="leaf0-width" value="narrow" class="join-item btn btn-sm flex-1 font-normal" aria-label="Narrow">
+<input type="radio" name="leaf0-width" value="normal" class="join-item btn btn-sm flex-1 font-normal" aria-label="Normal" checked>
+<input type="radio" name="leaf0-width" value="wide" class="join-item btn btn-sm flex-1 font-normal" aria-label="Wide">
+</div>
+<section id="leaf0-downloads" aria-labelledby="leaf0-downloads-heading" hidden>
+<p class="leaf0-menu-heading" id="leaf0-downloads-heading">Download data as CSV</p>
+<ul class="leaf0-menu-list"></ul>
+</section>
+</div>
+<div class="leaf0-page mx-auto px-5 pt-12 pb-20 sm:px-8 lg:pt-20">
+<main id="leaf0" class="prose max-w-none"></main>
+</div>
+<script type="application/json" id="leaf0-payload"></script>
+<script type="application/octet-stream" id="leaf0-wasm"></script>
+<script type="application/octet-stream" id="leaf0-database"></script>
+<script type="application/octet-stream" id="leaf0-style"></script>
+<script type="application/octet-stream" id="leaf0-echarts"></script>
+<script type="application/octet-stream" id="leaf0-sqljs"></script>
+<script type="application/octet-stream" id="leaf0-runtime"></script>
+<script type="module" id="leaf0-loader"></script>
+</body>
+</html>

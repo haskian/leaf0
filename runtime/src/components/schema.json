@@ -1,0 +1,825 @@
+{
+  "$comment": "Stage one: the most important classic (Svelte-syntax) Evidence components and attributes, with identical names. Single source of truth: the build validates reports against it and the runtime reads defaults from it.",
+  "components": {
+    "LineChart": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/charts/line-chart/index.md",
+      "children": ["ReferenceLine", "ReferenceArea", "ReferencePoint"],
+      "attrs": {
+        "data": {
+          "type": "query",
+          "required": true
+        },
+        "x": {
+          "type": "column",
+          "required": true
+        },
+        "y": {
+          "type": "columns",
+          "required": true
+        },
+        "series": {
+          "type": "column"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "xFmt": {
+          "type": "fmt"
+        },
+        "yFmt": {
+          "type": "fmt"
+        },
+        "brush": {
+          "type": "rangeInput"
+        }
+      }
+    },
+    "AreaChart": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/charts/area-chart/index.md",
+      "children": ["ReferenceLine", "ReferenceArea", "ReferencePoint"],
+      "attrs": {
+        "data": {
+          "type": "query",
+          "required": true
+        },
+        "x": {
+          "type": "column"
+        },
+        "y": {
+          "type": "columns"
+        },
+        "series": {
+          "type": "column"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "xFmt": {
+          "type": "fmt"
+        },
+        "yFmt": {
+          "type": "fmt"
+        },
+        "type": {
+          "type": "enum",
+          "values": ["stacked", "stacked100"],
+          "default": "stacked"
+        },
+        "brush": {
+          "type": "rangeInput"
+        }
+      }
+    },
+    "BarChart": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/charts/bar-chart/index.md",
+      "children": ["ReferenceLine", "ReferenceArea", "ReferencePoint"],
+      "attrs": {
+        "data": {
+          "type": "query",
+          "required": true
+        },
+        "x": {
+          "type": "column"
+        },
+        "y": {
+          "type": "columns"
+        },
+        "series": {
+          "type": "column"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "xFmt": {
+          "type": "fmt"
+        },
+        "yFmt": {
+          "type": "fmt"
+        },
+        "type": {
+          "type": "enum",
+          "values": ["stacked", "grouped", "stacked100"],
+          "default": "stacked"
+        },
+        "swapXY": {
+          "type": "boolean",
+          "default": false
+        },
+        "brush": {
+          "type": "rangeInput"
+        }
+      }
+    },
+    "ECharts": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/charts/custom-echarts/index.md",
+      "attrs": {
+        "config": {
+          "type": "object",
+          "required": true
+        }
+      }
+    },
+    "ScatterPlot": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/charts/scatter-plot/index.md",
+      "children": ["ReferenceLine", "ReferenceArea", "ReferencePoint"],
+      "attrs": {
+        "data": {
+          "type": "query",
+          "required": true
+        },
+        "x": {
+          "type": "column",
+          "required": true
+        },
+        "y": {
+          "type": "column",
+          "required": true
+        },
+        "series": {
+          "type": "column"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "xFmt": {
+          "type": "fmt"
+        },
+        "yFmt": {
+          "type": "fmt"
+        }
+      }
+    },
+    "BubbleChart": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/charts/bubble-chart/index.md",
+      "children": ["ReferenceLine", "ReferenceArea", "ReferencePoint"],
+      "attrs": {
+        "data": {
+          "type": "query",
+          "required": true
+        },
+        "x": {
+          "type": "column",
+          "required": true
+        },
+        "y": {
+          "type": "column",
+          "required": true
+        },
+        "size": {
+          "type": "column",
+          "required": true
+        },
+        "series": {
+          "type": "column"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "xFmt": {
+          "type": "fmt"
+        },
+        "yFmt": {
+          "type": "fmt"
+        },
+        "sizeFmt": {
+          "type": "fmt"
+        }
+      }
+    },
+    "ReferenceLine": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/charts/annotations/index.md",
+      "parents": ["LineChart", "AreaChart", "BarChart", "ScatterPlot", "BubbleChart"],
+      "attrs": {
+        "data": {
+          "type": "query"
+        },
+        "x": {
+          "type": "value"
+        },
+        "y": {
+          "type": "value"
+        },
+        "label": {
+          "type": "value"
+        },
+        "color": {
+          "type": "string"
+        },
+        "lineType": {
+          "type": "enum",
+          "values": ["solid", "dashed", "dotted"],
+          "default": "dashed"
+        }
+      }
+    },
+    "ReferenceArea": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/charts/annotations/index.md",
+      "parents": ["LineChart", "AreaChart", "BarChart", "ScatterPlot", "BubbleChart"],
+      "attrs": {
+        "data": {
+          "type": "query"
+        },
+        "xMin": {
+          "type": "value"
+        },
+        "xMax": {
+          "type": "value"
+        },
+        "yMin": {
+          "type": "value"
+        },
+        "yMax": {
+          "type": "value"
+        },
+        "label": {
+          "type": "value"
+        },
+        "color": {
+          "type": "string"
+        }
+      }
+    },
+    "ReferencePoint": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/charts/annotations/index.md",
+      "parents": ["LineChart", "AreaChart", "BarChart", "ScatterPlot", "BubbleChart"],
+      "attrs": {
+        "data": {
+          "type": "query"
+        },
+        "x": {
+          "type": "value"
+        },
+        "y": {
+          "type": "value"
+        },
+        "label": {
+          "type": "value"
+        },
+        "color": {
+          "type": "string"
+        }
+      }
+    },
+    "Histogram": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/charts/histogram/index.md",
+      "attrs": {
+        "data": {
+          "type": "query",
+          "required": true
+        },
+        "x": {
+          "type": "column",
+          "required": true
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "xFmt": {
+          "type": "fmt"
+        }
+      }
+    },
+    "FunnelChart": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/charts/funnel-chart/index.md",
+      "attrs": {
+        "data": {
+          "type": "query",
+          "required": true
+        },
+        "nameCol": {
+          "type": "column",
+          "required": true
+        },
+        "valueCol": {
+          "type": "column",
+          "required": true
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "valueFmt": {
+          "type": "fmt"
+        }
+      }
+    },
+    "Heatmap": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/charts/heatmap/index.md",
+      "attrs": {
+        "data": {
+          "type": "query",
+          "required": true
+        },
+        "x": {
+          "type": "column",
+          "required": true
+        },
+        "y": {
+          "type": "column",
+          "required": true
+        },
+        "value": {
+          "type": "column",
+          "required": true
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "valueFmt": {
+          "type": "fmt"
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "valueLabels": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "CalendarHeatmap": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/charts/calendar-heatmap/index.md",
+      "attrs": {
+        "data": {
+          "type": "query",
+          "required": true
+        },
+        "date": {
+          "type": "column",
+          "required": true
+        },
+        "value": {
+          "type": "column",
+          "required": true
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "valueFmt": {
+          "type": "fmt"
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        }
+      }
+    },
+    "BoxPlot": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/charts/box-plot/index.md",
+      "attrs": {
+        "data": {
+          "type": "query",
+          "required": true
+        },
+        "name": {
+          "type": "column",
+          "required": true
+        },
+        "intervalBottom": {
+          "type": "column",
+          "required": true
+        },
+        "midpoint": {
+          "type": "column",
+          "required": true
+        },
+        "intervalTop": {
+          "type": "column",
+          "required": true
+        },
+        "min": {
+          "type": "column"
+        },
+        "max": {
+          "type": "column"
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "yFmt": {
+          "type": "fmt"
+        }
+      }
+    },
+    "SankeyDiagram": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/charts/sankey-diagram/index.md",
+      "attrs": {
+        "data": {
+          "type": "query",
+          "required": true
+        },
+        "sourceCol": {
+          "type": "column",
+          "required": true
+        },
+        "targetCol": {
+          "type": "column",
+          "required": true
+        },
+        "valueCol": {
+          "type": "column",
+          "required": true
+        },
+        "title": {
+          "type": "string"
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "valueFmt": {
+          "type": "fmt"
+        }
+      }
+    },
+    "Sparkline": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/charts/sparkline/index.md",
+      "inline": true,
+      "attrs": {
+        "data": {
+          "type": "query",
+          "required": true
+        },
+        "dateCol": {
+          "type": "column",
+          "required": true
+        },
+        "valueCol": {
+          "type": "column",
+          "required": true
+        },
+        "type": {
+          "type": "enum",
+          "values": ["line", "area", "bar"],
+          "default": "line"
+        },
+        "valueFmt": {
+          "type": "fmt"
+        },
+        "dateFmt": {
+          "type": "fmt"
+        },
+        "color": {
+          "type": "string"
+        },
+        "height": {
+          "type": "number",
+          "default": 15
+        },
+        "width": {
+          "type": "number",
+          "default": 50
+        }
+      }
+    },
+    "BigValue": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/data/big-value/index.md",
+      "attrs": {
+        "data": {
+          "type": "query",
+          "required": true
+        },
+        "value": {
+          "type": "column",
+          "required": true
+        },
+        "title": {
+          "type": "string"
+        },
+        "fmt": {
+          "type": "fmt"
+        },
+        "comparison": {
+          "type": "column"
+        },
+        "comparisonTitle": {
+          "type": "string"
+        },
+        "comparisonFmt": {
+          "type": "fmt"
+        },
+        "downIsGood": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "Value": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/data/value/index.md",
+      "inline": true,
+      "attrs": {
+        "data": {
+          "type": "query",
+          "required": true
+        },
+        "column": {
+          "type": "column"
+        },
+        "row": {
+          "type": "number",
+          "default": 0
+        },
+        "fmt": {
+          "type": "fmt"
+        }
+      }
+    },
+    "Delta": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/data/delta/index.md",
+      "inline": true,
+      "attrs": {
+        "data": {
+          "type": "query"
+        },
+        "column": {
+          "type": "column"
+        },
+        "row": {
+          "type": "number",
+          "default": 0
+        },
+        "value": {
+          "type": "value"
+        },
+        "fmt": {
+          "type": "fmt"
+        },
+        "downIsGood": {
+          "type": "boolean",
+          "default": false
+        },
+        "showSymbol": {
+          "type": "boolean",
+          "default": true
+        },
+        "chip": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "DataTable": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/data/data-table/index.md",
+      "children": ["Column"],
+      "attrs": {
+        "data": {
+          "type": "query",
+          "required": true
+        },
+        "title": {
+          "type": "string"
+        },
+        "rows": {
+          "type": "number",
+          "default": 10
+        },
+        "search": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "Column": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/data/data-table/index.md",
+      "parents": ["DataTable"],
+      "attrs": {
+        "id": {
+          "type": "column",
+          "required": true
+        },
+        "title": {
+          "type": "string"
+        },
+        "fmt": {
+          "type": "fmt"
+        },
+        "align": {
+          "type": "enum",
+          "values": ["left", "center", "right"]
+        }
+      }
+    },
+    "Dropdown": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/inputs/dropdown/index.md",
+      "children": ["DropdownOption"],
+      "attrs": {
+        "name": {
+          "type": "input",
+          "required": true
+        },
+        "data": {
+          "type": "query"
+        },
+        "value": {
+          "type": "column"
+        },
+        "label": {
+          "type": "column"
+        },
+        "title": {
+          "type": "string"
+        },
+        "defaultValue": {
+          "type": "value"
+        }
+      }
+    },
+    "DropdownOption": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/inputs/dropdown/index.md",
+      "parents": ["Dropdown"],
+      "attrs": {
+        "value": {
+          "type": "value",
+          "required": true
+        },
+        "valueLabel": {
+          "type": "string"
+        }
+      }
+    },
+    "Grid": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/ui/grid/index.md",
+      "layout": true,
+      "attrs": {
+        "cols": {
+          "type": "enum",
+          "values": ["1", "2", "3", "4", "5", "6"],
+          "default": "2"
+        }
+      }
+    },
+    "Tabs": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/ui/tabs/index.md",
+      "layout": true,
+      "children": ["Tab"],
+      "attrs": {
+        "fullWidth": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "Tab": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/ui/tabs/index.md",
+      "layout": true,
+      "parents": ["Tabs"],
+      "attrs": {
+        "label": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    "Accordion": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/ui/accordion/index.md",
+      "layout": true,
+      "children": ["AccordionItem"],
+      "attrs": {
+        "single": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "AccordionItem": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/ui/accordion/index.md",
+      "layout": true,
+      "parents": ["Accordion"],
+      "attrs": {
+        "title": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    "Details": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/ui/details/index.md",
+      "layout": true,
+      "attrs": {
+        "title": {
+          "type": "string",
+          "default": "Details"
+        },
+        "open": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "Alert": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/ui/alert/index.md",
+      "layout": true,
+      "attrs": {
+        "status": {
+          "type": "enum",
+          "values": ["info", "positive", "warning", "negative"]
+        }
+      }
+    },
+    "LinkButton": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/ui/link-button/index.md",
+      "layout": true,
+      "attrs": {
+        "url": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    "BigLink": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/ui/big-link/index.md",
+      "layout": true,
+      "attrs": {
+        "url": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    "FilterBar": {
+      "layout": true,
+      "topLevel": true,
+      "attrs": {}
+    },
+    "DateRange": {
+      "docs": "https://github.com/evidence-dev/evidence/blob/bdf2ce10040f81dbfcd43acde438052cc25b8e5c/sites/docs/pages/components/inputs/date-range/index.md",
+      "attrs": {
+        "name": {
+          "type": "rangeInput",
+          "required": true
+        },
+        "data": {
+          "type": "query"
+        },
+        "dates": {
+          "type": "column"
+        },
+        "start": {
+          "type": "string"
+        },
+        "end": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "presetRanges": {
+          "type": "value"
+        },
+        "defaultValue": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "types": {
+    "query": "expression that evaluates to rows (a SQL or JS cell)",
+    "column": "column name, literal",
+    "columns": "column name literal, or an expression with an array of column names",
+    "fmt": "Evidence format: built-in name (eur, usd0k, pct1, num0, ...) or Excel-style code",
+    "boolean": "true or false (literal or expression)",
+    "string": "text, literal or expression",
+    "number": "number, literal or expression",
+    "enum": "one of `values`, literal",
+    "value": "any value, literal or expression",
+    "object": "expression",
+    "input": "literal name of an input; SQL reads its value as :name",
+    "rangeInput": "literal name of a range input; SQL reads it as :name_start and :name_end, JavaScript as inputs.name.start and inputs.name.end (as Evidence's DateRange)"
+  }
+}

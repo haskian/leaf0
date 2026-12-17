@@ -1,0 +1,17 @@
+source,channel,outcome,sessions
+Search,Web shop,Order,954
+Search,Web shop,No order,32908
+Search,Mobile app,Order,342
+Search,Mobile app,No order,7814
+Social,Web shop,Order,281
+Social,Web shop,No order,8161
+Social,Mobile app,Order,399
+Social,Mobile app,No order,9453
+Newsletter,Web shop,Order,218
+Newsletter,Web shop,No order,6191
+Newsletter,Mobile app,Order,111
+Newsletter,Mobile app,No order,2673
+Direct,Web shop,Order,233
+Direct,Web shop,No order,7129
+Direct,Mobile app,Order,298
+Direct,Mobile app,No order,6978

@@ -1,0 +1,18 @@
+<!doctype html>
+<!-- Chart gallery. Build it, then open this file; add ?theme=dark or any daisyUI
+     theme name to the URL:
+       bun build runtime/dev/charts.ts --format=iife --outdir=runtime/dev/out
+       (cd runtime && bunx --bun tailwindcss --input style.css --output dev/out/style.css) -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>leaf0 charts</title>
+    <link rel="stylesheet" href="./out/style.css" />
+    <script defer src="../node_modules/echarts/dist/echarts.min.js"></script>
+    <script defer src="./out/charts.js"></script>
+  </head>
+  <body class="min-h-screen bg-base-200 text-base-content antialiased">
+    <main id="charts" class="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-4 py-8 md:grid-cols-3"></main>
+  </body>
+</html>

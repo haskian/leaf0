@@ -1,0 +1,195 @@
+[tools]
+bun = "1.4"
+python = "3.15"
+uv = "0.11"
+biome = "2.6"
+"aqua:cocogitto/cocogitto" = "7.0" # cog: Conventional Commits checks and SemVer bumps
+
+[settings]
+# Put mise tools before other PATH entries, so a global ~/.bun cannot shadow the pinned Bun.
+activate_aggressive = true
+
+[tasks."install:buildtime"]
+description = "Sync the Python environment with its lockfile"
+dir = "buildtime"
+run = "uv sync --locked"
+
+[tasks."install:runtime"]
+description = "Install the runtime dev dependencies from the lockfile"
+dir = "runtime"
+run = "bun install --frozen-lockfile"
+
+[tasks."install:hooks"]
+description = "Install the git hook that checks each commit message with cog"
+run = "cog install-hook --all --overwrite"
+
+[tasks.install]
+description = "Install every dependency from the lockfiles, and the git hooks"
+depends = ["install:*"]
+
+[tasks."format:buildtime"]
+dir = "buildtime"
+run = ["uv run ruff format . ../examples", "uv run ruff check --fix . ../examples"]
+
+[tasks."format:runtime"]
+run = "biome check --write"
+
+[tasks.format]
+description = "Format code and apply safe lint fixes"
+depends = ["format:*"]
+
+[tasks."lint:buildtime"]
+dir = "buildtime"
+run = ["uv run ruff format --check . ../examples", "uv run ruff check . ../examples", "uv run lint-imports", "uv run complexipy src", "uv run vulture"]
+
+[tasks."lint:runtime"]
+run = "biome ci --error-on-warnings"
+
+# Every commit subject since the start is a Conventional Commit; cog skips merge commits.
+[tasks."lint:commits"]
+run = "cog check"
+
+[tasks.lint]
+description = "Check formatting, lint rules and commit messages"
+depends = ["lint:*"]
+
+[tasks."typecheck:buildtime"]
+dir = "buildtime"
+run = ["uv run ty check", "uv run ty check ../examples/*/generate_data.py"]
+
+[tasks."typecheck:runtime"]
+dir = "runtime"
+run = "bunx tsc --noEmit"
+
+[tasks.typecheck]
+description = "Type check Python with ty and TypeScript with tsc"
+depends = ["typecheck:*"]
+
+[tasks."test:buildtime"]
+dir = "buildtime"
+run = "uv run pytest"
+
+[tasks."test:runtime"]
+dir = "runtime"
+run = "bun test src"
+
+[tasks.test]
+description = "Run Python and TypeScript tests"
+depends = ["test:*"]
+
+[tasks.build-js]
+description = "Compile the runtime and its Tailwind style with the inlined fonts, and copy them with the page, libraries and licenses into the Python package"
+dir = "runtime"
+run = [
+  "bun fonts.ts",
+  "bun build src/main.ts --minify --target=browser --format=esm --outfile=../buildtime/src/leaf0/assets/runtime.js",
+  "bun build src/loader.ts --minify --target=browser --format=esm --outfile=../buildtime/src/leaf0/assets/loader.js",
+  "bunx --bun tailwindcss --input style.css --output ../buildtime/src/leaf0/assets/style.css --minify",
+  "cp template.html src/components/schema.json ../buildtime/src/leaf0/assets/",
+  "mkdir -p ../buildtime/src/leaf0/assets/vendor",
+  "cp node_modules/echarts/dist/echarts.min.js node_modules/sql.js/dist/sql-wasm.js node_modules/sql.js/dist/sql-wasm.wasm ../buildtime/src/leaf0/assets/vendor/",
+  "cp node_modules/@fontsource-variable/inter/LICENSE ../buildtime/src/leaf0/assets/vendor/inter-LICENSE.txt",
+  "cp node_modules/@fontsource-variable/newsreader/LICENSE ../buildtime/src/leaf0/assets/vendor/newsreader-LICENSE.txt",
+]
+
+[tasks.check-assets]
+description = "Fail when the committed build output in the Python package is stale"
+depends = ["build-js"]
+run = "git diff --exit-code -- buildtime/src/leaf0/assets"
+
+[tasks.check]
+description = "Run every check, as CI does"
+depends = ["lint", "typecheck", "test", "check-assets"]
+
+[tasks.dist]
+description = "Build the wheel and sdist into dist/"
+shell = "bash -c"
+run = '''
+set -euo pipefail
+# release.yml exports BUILD_REF (a v* tag). A wheel whose version disagrees with its tag cannot be
+# un-published, so refuse to build one. This catches a hand-pushed tag that never ran the bump.
+version="v$(uv version --package leaf0 --short)"
+if [ -n "${BUILD_REF:-}" ] && [ "$version" != "$BUILD_REF" ]; then
+  echo "::error::$BUILD_REF was cut from a tree that declares $version; run the bump, do not tag by hand" >&2
+  exit 1
+fi
+rm -rf dist
+uv build --package leaf0 --out-dir dist
+'''
+
+[tasks.smoke]
+description = "Install the built wheel in a fresh venv and build an example report with it"
+shell = "bash -c"
+run = '''
+set -euo pipefail
+# A throwaway venv, off the source tree, so nothing resolves from the working directory instead
+# of the wheel.
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+uv venv --quiet "$tmp/venv"
+VIRTUAL_ENV="$tmp/venv" uv pip install --quiet dist/*.whl
+"$tmp/venv/bin/leaf0" examples/dashboard/report.md -o "$tmp/report.html"
+# The page must carry the runtime, the style and the page menu from the packaged assets.
+for marker in 'id="leaf0-runtime"' 'id="leaf0-style"' 'id="leaf0-menu"' 'data-theme="leaf0-crocus"'; do
+  grep -q "$marker" "$tmp/report.html" || { echo "the built report lacks $marker" >&2; exit 1; }
+done
+echo "wheel installs, and its leaf0 builds a report with the packaged assets"
+'''
+
+[tasks.bump]
+description = "Bump the version from the commit subjects, then commit, tag and push (CI only)"
+shell = "bash -c"
+run = '''
+set -euo pipefail
+# The increment is decided here, not by `cog bump --auto`, because cog reads every breaking marker
+# as a major and this project keeps the major digit for one commit type. The rules, in order, over
+# the subjects of the commits since the last tag:
+#
+#   majorfeat!: <subject>   or majorfeat(<scope>)!: <subject>   -> major   (1.4.2 -> 2.0.0)
+#   feat: <subject>         or feat(<scope>)!: <subject>        -> minor   (1.4.2 -> 1.5.0)
+#   anything else                                               -> patch   (1.4.2 -> 1.4.3)
+#
+# The highest rule that any commit matches wins. `!` on a `feat` still marks a breaking change for
+# the changelog and for a reader; it does not take the major digit up on its own. Every push gets a
+# version, so no version is skipped: a push of only docs or chores is a patch.
+#
+# `majorfeat` without the `!` is refused rather than released as a patch: its author meant a major.
+
+git config user.name "github-actions[bot]"
+git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+last_tag="$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || true)"
+range="${last_tag:+$last_tag..}HEAD"
+subjects="$(git log --no-merges --format='%s' "$range")"
+
+if grep -Eq '^majorfeat(\([^)]*\))?:' <<<"$subjects"; then
+  echo "::error title=Marker missing::A majorfeat subject must carry the breaking marker:" \
+    "write 'majorfeat!: ...' or 'majorfeat(<scope>)!: ...'." >&2
+  exit 1
+fi
+
+if grep -Eq '^majorfeat(\([^)]*\))?!:' <<<"$subjects"; then
+  increment="--major"
+elif grep -Eq '^feat(\([^)]*\))?!?:' <<<"$subjects"; then
+  increment="--minor"
+else
+  increment="--patch"
+fi
+
+# --dry-run prints the target version on its last line and takes no action. The tag text, not the
+# exit code, is the signal, because cog exits 0 even when it proposes nothing.
+tag="$(cog bump "$increment" --dry-run 2>/dev/null | tail -1)"
+out="${GITHUB_OUTPUT:-/dev/stdout}"
+if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+ ]]; then
+  echo "released=false" >>"$out"
+  echo "::notice title=No release::cog proposed no version for this push."
+  exit 0
+fi
+
+# cog writes CHANGELOG.md, runs the pre_bump_hooks (`uv version`) and cuts the tag. Squash-only
+# merges make each commit subject the PR title that pr-title.yml verified.
+cog bump "$increment" --skip-ci
+# By name, because cog's tags are lightweight and `--follow-tags` pushes annotated tags only.
+git push origin HEAD:main "$tag"
+{ echo "released=true"; echo "version=$tag"; } >>"$out"
+'''

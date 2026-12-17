@@ -1,0 +1,13 @@
+# The example data generators follow the buildtime rules, with these exceptions.
+extend = "../buildtime/pyproject.toml"
+
+[lint.per-file-ignores]
+"*/generate_data.py" = [
+    "implicit-namespace-package", # standalone scripts, not a package
+    # A seeded generator makes the same example data on every run; nothing here is a secret.
+    "banned-api",
+    "suspicious-non-cryptographic-random-usage",
+    # The data holds wall times, as a report reader sees them; a zone would change every timestamp.
+    "call-datetime-without-tzinfo",
+    "magic-value-comparison", # the made-up numbers are the data
+]

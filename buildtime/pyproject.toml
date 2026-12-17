@@ -1,0 +1,209 @@
+[project]
+name = "leaf0"
+version = "0.1.0"
+description = "Build a portable, interactive HTML report from Markdown with SQL cells, components and charts"
+readme = "README.md"
+# LICENSE here links to the one at the repository root, where GitHub reads it.
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "crtomir.majer", email = "crtomir.majer@protonmail.com" }]
+requires-python = ">=3.15"
+dependencies = [
+    "duckdb>=2.0.1",
+    "msgspec>=0.23.0",
+    "pyromark>=0.10.9",
+    "pyyaml>=6.0.5",
+    "tree-sitter==0.27.0",
+    "tree-sitter-svelte==1.0.2",
+    "typer>=0.29.4",
+]
+
+[project.scripts]
+leaf0 = "leaf0.cli:app"
+
+[dependency-groups]
+dev = [
+    "complexipy>=9.0.0",
+    "import-linter>=2.18",
+    "pytest>=9",
+    "pytest-xdist>=3.9.0",
+    "ruff>=0.17",
+    "ty>=1.4",
+    "types-pyyaml>=6.0.12.20261216",
+    "vulture>=2.16",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.21,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+# Tests sit beside the modules they test; no distribution ships them. pytest python_files names the same pattern.
+source-exclude = ["*_test.py"]
+wheel-exclude = ["*_test.py"]
+
+[tool.ruff]
+line-length = 120
+src = ["src"]
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.ruff.lint]
+# Preview holds most PEP 8 pycodestyle checks (E1, E2, E3) and newer pylint rules.
+preview = true
+select = ["ALL"]
+# The google convention turns D213 off; select it by name to keep it on.
+extend-select = ["multiline-docstring-summary-on-first-line"]
+ignore = [
+    # A docstring has no Args, Returns, Yields or Raises sections: tests hold the exact semantics.
+    "missing-docstring-returns-section",
+    "missing-docstring-yields-section",
+    "undocumented-raised-exception",
+    # A multi-line docstring starts its summary on the second line (D213), not the first.
+    "multiline-docstring-summary-on-separate-line",
+    "missing-copyright-notice", # no license chosen yet
+    # The formatter owns these; enabling them makes ruff format and ruff check fight.
+    "missing-trailing-comma",
+    "unnecessary-trailing-comma",
+    "incorrect-blank-line-before-class-docstring",
+    "docstring-tab-indentation",
+    "unconventional-docstring-quotes",
+    "indentation-with-invalid-multiple",
+    "indentation-with-invalid-multiple-comment",
+    "over-indented",
+    "multi-line-implicit-string-concatenation",
+    "bad-quotes-inline-string",
+    "bad-quotes-multiline-string",
+    "bad-quotes-docstring",
+    "avoidable-escaped-quote",
+    "unnecessary-escaped-quote",
+    "tab-indentation",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"*_test.py" = [
+    "D",                          # test names document themselves
+    "assert",                     # pytest uses assert
+    "magic-value-comparison",     # magic values are normal in test data
+    "unused-self",                # pytest test methods need not use self
+    "print",                      # pytest captures output and shows it only for a failed test
+    # A test takes the booleans that `parametrize` gives it, and it may read internals.
+    "boolean-annotated-positional-parameter",
+    "boolean-positional-parameter-default",
+    "private-member-access",
+]
+
+# The vulture allowlist names each attribute that vulture must read as used; the expression is the whole point.
+"vulture_allowlist.py" = ["useless-expression", "private-member-access"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.flake8-tidy-imports]
+ban-relative-imports = "all"
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+# One JSON library: msgspec reads and writes all JSON, so every module gives the same bytes and errors.
+"json".msg = "Use msgspec.json."
+# A test uses fixed, parametrized cases, so each run is the same. Randomness that must not be guessed comes from
+# `secrets`.
+"random".msg = "Use fixed, parametrized cases in tests; use secrets for randomness that must not be guessed."
+
+[tool.ruff.lint.flake8-pytest-style]
+fixture-parentheses = false
+mark-parentheses = false
+
+[tool.ruff.lint.flake8-type-checking]
+strict = true
+# msgspec reads the field annotations of a Struct at run time.
+runtime-evaluated-base-classes = ["msgspec.Struct"]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+force-sort-within-sections = true
+known-first-party = ["leaf0"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pylint]
+max-args = 5
+max-branches = 12
+max-returns = 6
+max-statements = 50
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 120
+
+[tool.ty.environment]
+python-version = "3.15"
+
+[tool.ty.src]
+include = ["src"]
+
+[tool.ty.rules]
+all = "error"
+
+[tool.ty.terminal]
+# A warning makes the check fail, so no warning stays without attention.
+error-on-warning = true
+
+#################
+# import-linter #
+#################
+
+[tool.importlinter]
+root_packages = ["leaf0"]
+# A forbidden contract can name a third-party package only when the graph holds them.
+include_external_packages = true
+
+# Higher layers import lower ones, never the reverse. Modules split by `|` are independent.
+[[tool.importlinter.contracts]]
+name = "Dependencies point down: CLI, steps, structure, parsers, bundle, report"
+type = "layers"
+layers = [
+    "leaf0.cli",
+    "leaf0.document | leaf0.checks | leaf0.datasets",
+    "leaf0.structure",
+    "leaf0.schema | leaf0.tags",
+    "leaf0.bundle",
+    "leaf0.report",
+]
+
+# DuckDB is the biggest dependency: only the data loader may load it.
+[[tool.importlinter.contracts]]
+name = "Only datasets imports duckdb"
+type = "forbidden"
+source_modules = ["leaf0.cli", "leaf0.document", "leaf0.checks", "leaf0.structure", "leaf0.schema", "leaf0.tags", "leaf0.bundle", "leaf0.report"]
+forbidden_modules = ["duckdb"]
+# The CLI reaches DuckDB through datasets; only a direct import breaks the rule.
+allow_indirect_imports = true
+
+[tool.pytest]
+minversion = "9.0"
+testpaths = ["src"]
+# Tests sit beside the modules they test. The wheel exclude names the same pattern.
+python_files = ["*_test.py"]
+# `-ra`: a summary line for each test that did not pass. `-n auto`: pytest-xdist runs one worker for each CPU.
+addopts = ["-ra", "--import-mode=importlib", "-n", "auto"]
+strict = true
+filterwarnings = ["error"]
+
+##############
+# complexipy #
+##############
+
+# The only complexity gate. Cognitive complexity measures how difficult a function is to read. It adds a
+# penalty for each level of nesting, and it does not fail a flat list of cases.
+[tool.complexipy]
+max-complexity-allowed = 15
+
+###########
+# vulture #
+###########
+
+# Dead code: a name that only the tests use is dead. The allowlist names what only a framework uses.
+[tool.vulture]
+paths = ["src", "vulture_allowlist.py"]
+exclude = ["*_test.py"]

@@ -1,0 +1,21 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.complexipy_cache/
+.import_linter_cache/
+dist/
+
+# JavaScript
+node_modules/
+# Fonts inlined by runtime/fonts.ts during build-js
+runtime/fonts.generated.css
+
+# Local agent state and notes
+.claude/
+.context/
+
+# OS
+.DS_Store

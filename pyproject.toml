@@ -1,0 +1,4 @@
+# uv workspace root, so `uv run leaf0 REPORT` works from the repository root.
+# The Python package and its tools live in buildtime/.
+[tool.uv.workspace]
+members = ["buildtime"]

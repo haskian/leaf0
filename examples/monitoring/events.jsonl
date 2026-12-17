@@ -1,0 +1,13 @@
+{"ts":"2026-12-08T11:00:00","service":"api","kind":"deploy","severity":"info","message":"api 3.18.0 rolled out"}
+{"ts":"2026-12-09T16:40:00","service":"auth","kind":"deploy","severity":"info","message":"auth 2.4.1: token cache TTL 10 min"}
+{"ts":"2026-12-10T14:10:00","service":"checkout","kind":"alert","severity":"critical","message":"checkout p95 latency above 1 s for 5 min"}
+{"ts":"2026-12-10T14:15:00","service":"checkout","kind":"alert","severity":"critical","message":"checkout error rate above 5%"}
+{"ts":"2026-12-10T14:25:00","service":"checkout","kind":"incident","severity":"major","message":"INC-2291: payment provider timeouts; failover started"}
+{"ts":"2026-12-10T15:30:00","service":"checkout","kind":"incident","severity":"resolved","message":"INC-2291 resolved: provider recovered"}
+{"ts":"2026-12-11T10:30:00","service":"search","kind":"deploy","severity":"info","message":"search 5.0.0: new ranking model"}
+{"ts":"2026-12-12T00:30:00","service":"search","kind":"alert","severity":"warning","message":"search memory above 3.5 GB"}
+{"ts":"2026-12-12T00:40:00","service":"search","kind":"incident","severity":"minor","message":"INC-2294: search memory leak in ranking cache"}
+{"ts":"2026-12-12T09:15:00","service":"search","kind":"deploy","severity":"info","message":"search rolled back to 4.9.3"}
+{"ts":"2026-12-12T09:15:00","service":"search","kind":"incident","severity":"resolved","message":"INC-2294 resolved: search rolled back"}
+{"ts":"2026-12-12T09:00:00","service":"api","kind":"alert","severity":"warning","message":"api requests 2x the usual rate: campaign"}
+{"ts":"2026-12-13T09:00:00","service":"search","kind":"deploy","severity":"info","message":"search 5.0.1: cache bounded"}

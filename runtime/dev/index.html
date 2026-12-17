@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- Dev harness: run `mise run build-js` and `bun runtime/dev/build.ts`, then open
+     this file; add ?theme=dark or any daisyUI theme name to the URL. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>leaf0 components</title>
+    <link rel="stylesheet" href="../../buildtime/src/leaf0/assets/style.css" />
+    <script defer src="../node_modules/echarts/dist/echarts.min.js"></script>
+    <script defer src="./out/dev.js"></script>
+  </head>
+  <!-- The shell matches template.html, whose classes the compiled style holds. -->
+  <body class="min-h-screen bg-base-200 text-base-content antialiased">
+    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+      <main id="leaf0" class="prose max-w-none"></main>
+    </div>
+  </body>
+</html>

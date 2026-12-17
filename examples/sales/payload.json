@@ -1,0 +1,156 @@
+{
+  "title": "Sales Overview",
+  "toc": false,
+  "blocks": [
+    {
+      "kind": "markup",
+      "line": 7,
+      "html": "<h1>Sales performance</h1>\n"
+    },
+    {
+      "kind": "sql",
+      "line": 9,
+      "name": "regions",
+      "sql": "SELECT DISTINCT region FROM sales ORDER BY region\n"
+    },
+    {
+      "kind": "component",
+      "line": 13,
+      "name": "Dropdown",
+      "attrs": {
+        "name": {
+          "kind": "literal",
+          "value": "region"
+        },
+        "data": {
+          "kind": "expression",
+          "source": "regions"
+        },
+        "value": {
+          "kind": "literal",
+          "value": "region"
+        },
+        "title": {
+          "kind": "literal",
+          "value": "Region"
+        }
+      },
+      "children": [],
+      "inline": false
+    },
+    {
+      "kind": "sql",
+      "line": 15,
+      "name": "revenue",
+      "sql": "SELECT month, SUM(amount) AS total\nFROM sales\nWHERE region = :region\nGROUP BY month\nORDER BY month\n"
+    },
+    {
+      "kind": "component",
+      "line": 23,
+      "name": "LineChart",
+      "attrs": {
+        "data": {
+          "kind": "expression",
+          "source": "revenue"
+        },
+        "x": {
+          "kind": "literal",
+          "value": "month"
+        },
+        "y": {
+          "kind": "literal",
+          "value": "total"
+        },
+        "yFmt": {
+          "kind": "literal",
+          "value": "eur"
+        }
+      },
+      "children": [],
+      "inline": false
+    },
+    {
+      "kind": "js",
+      "line": 25,
+      "name": "totals",
+      "source": "[{ total: revenue.reduce((sum, row) => sum + row.total, 0) }]\n"
+    },
+    {
+      "kind": "component",
+      "line": 29,
+      "name": "BigValue",
+      "attrs": {
+        "data": {
+          "kind": "expression",
+          "source": "totals"
+        },
+        "value": {
+          "kind": "literal",
+          "value": "total"
+        },
+        "title": {
+          "kind": "literal",
+          "value": "Total revenue"
+        },
+        "fmt": {
+          "kind": "literal",
+          "value": "eur"
+        }
+      },
+      "children": [],
+      "inline": false
+    },
+    {
+      "kind": "component",
+      "line": 31,
+      "name": "DataTable",
+      "attrs": {
+        "data": {
+          "kind": "expression",
+          "source": "revenue"
+        }
+      },
+      "children": [
+        {
+          "kind": "component",
+          "line": 32,
+          "name": "Column",
+          "attrs": {
+            "id": {
+              "kind": "literal",
+              "value": "month"
+            },
+            "title": {
+              "kind": "literal",
+              "value": "Month"
+            }
+          },
+          "children": [],
+          "inline": false
+        },
+        {
+          "kind": "component",
+          "line": 33,
+          "name": "Column",
+          "attrs": {
+            "id": {
+              "kind": "literal",
+              "value": "total"
+            },
+            "title": {
+              "kind": "literal",
+              "value": "Revenue"
+            },
+            "fmt": {
+              "kind": "literal",
+              "value": "eur"
+            }
+          },
+          "children": [],
+          "inline": false
+        }
+      ],
+      "inline": false
+    }
+  ]
+}
