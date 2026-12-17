@@ -18,13 +18,16 @@ It opens in a browser, offline, years from now.
 - **Cross-filtered.** Brush a range on one chart and every query that reads it
   redraws.
 
-<table>
-<tr>
-<th><code>report.md</code></th>
-<th><code>report.html</code></th>
-</tr>
-<tr>
-<td valign="top">
+<p align="center">
+<img src=".github/readme/hero.png" alt="A leaf0 report: Markdown with SQL cells and components on the left, the interactive HTML page that leaf0 builds from it on the right">
+</p>
+
+`leaf0 report.md` turns the Markdown on the left into the page on the right,
+with all of `orders.csv` inside. Drag across the area chart and the tiles and
+the category bars follow.
+
+<details>
+<summary>The <code>report.md</code> source</summary>
 
 ````markdown
 ---
@@ -45,7 +48,8 @@ SELECT DISTINCT region FROM orders ORDER BY region
 ```
 
 <FilterBar>
-<DateRange name=period data={days} dates=day defaultValue="All Time" />
+<DateRange name=period data={days} dates=day
+  defaultValue="All Time" />
 <Dropdown name=region data={regions} value=region>
   <DropdownOption value="%" valueLabel="All regions" />
 </Dropdown>
@@ -59,7 +63,8 @@ WHERE region LIKE :region AND order_date BETWEEN :period_start AND :period_end
 
 <Grid cols=2>
 <BigValue data={kpis} value=revenue title="Revenue" fmt=eur0 />
-<BigValue data={kpis} value=margin title="Gross margin" fmt=pct1 />
+<BigValue data={kpis} value=margin title="Gross margin"
+  fmt=pct1 />
 </Grid>
 
 ```sql monthly
@@ -69,7 +74,8 @@ WHERE region LIKE :region AND order_date BETWEEN :period_start AND :period_end
 GROUP BY month, channel
 ```
 
-<AreaChart data={monthly} x=month y=revenue series=channel brush=period title="Drag to filter" />
+<AreaChart data={monthly} x=month y=revenue series=channel
+  brush=period title="Drag to filter" />
 
 ```sql categories
 SELECT category, SUM(revenue) AS revenue
@@ -81,16 +87,7 @@ GROUP BY category ORDER BY revenue DESC
 <BarChart data={categories} x=category y=revenue swapXY=true />
 ````
 
-</td>
-<td valign="top">
-<img src=".github/readme/sales-report.png" alt="The built report: revenue and margin tiles, a brushable revenue area chart by channel, and revenue by category" width="420">
-</td>
-</tr>
-</table>
-
-`leaf0 report.md` turns the Markdown on the left into the page on the right,
-with all of `orders.csv` inside. Drag across the area chart and the tiles and
-the category bars follow.
+</details>
 
 ### Why not ask Claude for an artifact?
 
