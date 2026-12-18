@@ -1,6 +1,6 @@
 [project]
 name = "leaf0"
-version = "0.1.2"
+version = "0.1.3"
 description = "Build a portable, interactive HTML report from Markdown with SQL cells, components and charts"
 readme = "README.md"
 # LICENSE here links to the one at the repository root, where GitHub reads it.

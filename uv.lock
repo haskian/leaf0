@@ -132,7 +132,7 @@ wheels = [
 
 [[package]]
 name = "leaf0"
-version = "0.1.2"
+version = "0.1.3"
 source = { editable = "buildtime" }
 dependencies = [
     { name = "duckdb" },

@@ -2,6 +2,12 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## v0.1.3 - 2026-12-18
+#### Documentation
+- show the path from data source to artifact in the README (#3) - (ab9a2a1) - Črtomir Majer
+
+- - -
+
 ## v0.1.2 - 2026-12-18
 #### Documentation
 - sharpen the README pitch around who gets the dashboard (#2) - (c0820da) - Črtomir Majer
