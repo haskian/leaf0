@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" xmlns:c2pa="http://c2pa.org/manifest">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" xmlns:c2pa="http://c2pa.org/manifest" role="img"><title>leaf0</title>
   <defs><linearGradient id="g" x1="319" y1="254" x2="713" y2="766" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6A4CF5"/><stop offset="1" stop-color="#A65DF6"/></linearGradient><clipPath id="c"><rect x="439" y="374" width="155" height="272" rx="66"/></clipPath></defs>
   <rect width="1024" height="1024" fill="#fff"/>
   <rect x="319" y="254" width="394" height="512" rx="185" fill="url(#g)"/>
