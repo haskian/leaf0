@@ -99,6 +99,13 @@ GROUP BY category ORDER BY revenue DESC
 
 </details>
 
+Let your agent do the writing. Claude or Codex pulls the data over MCP, the
+leaf0 skill writes the report, and `leaf0` builds the page.
+
+<p align="center">
+<img src=".github/readme/flow.png" alt="Flow: Claude or Codex reads a database and a CSM system over MCP, saves the data as CSV or Parquet and writes report.md with the leaf0 skill. The leaf0 command builds both into report.html, which you can publish as a Claude artifact">
+</p>
+
 ### Why not ask Claude for an artifact?
 
 Hand Claude a CSV and it writes a one-off app: hundreds of lines of chart code,
